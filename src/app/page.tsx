@@ -86,14 +86,14 @@ export default function Home() {
         <section className="mx-auto max-w-5xl px-4 pb-20 pt-14 sm:px-6 sm:pt-24">
           <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 font-mono text-xs text-muted">
             <span className="h-2 w-2 rounded-full bg-gold" />
-            Launching {site.launchYear}
+            {site.location} · Launching {site.launchYear}
           </p>
           <h1 className="max-w-3xl text-5xl font-bold leading-[1.05] tracking-tight sm:text-7xl">
             The Queen City <span className="text-royal">writes code</span>
             <span className="text-gold">.</span>
           </h1>
           <p className="mt-6 max-w-xl text-lg text-muted sm:text-xl">{site.tagline} Talks, hack nights,
-            and a room full of people who get it.</p>
+            and a room full of people who get it, from Uptown to the suburbs.</p>
           <div className="mt-9 flex flex-wrap items-center gap-4">
             <a
               href="#contact"
@@ -110,7 +110,7 @@ export default function Home() {
           <div className="mx-auto max-w-5xl px-4 py-16 sm:px-6">
             <h2 className="text-3xl font-bold tracking-tight">What to expect</h2>
             <p className="mt-3 max-w-2xl text-muted">
-              Every skill level, every stack. Whether you shipped your first app last week or
+              Every skill level, every stack, anywhere around Charlotte. Whether you shipped your first app last week or
               you’ve been on call since dial-up, there’s a seat for you.
             </p>
             <div className="mt-10 grid gap-6 sm:grid-cols-3">

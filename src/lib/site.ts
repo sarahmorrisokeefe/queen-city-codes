@@ -3,9 +3,11 @@ export const site = {
   name: "Queen City Codes",
   domain: "queencity.codes",
   url: "https://queencity.codes",
-  tagline: "A local meetup for people who build software.",
+  location: "Charlotte, NC",
+  region: "the Charlotte area",
+  tagline: "A developer meetup for the Charlotte area.",
   description:
-    "Queen City Codes is a new local developer meetup launching in 2027: talks, hack nights, and good company for people who write code.",
+    "Queen City Codes is a new developer meetup for Charlotte, NC and the surrounding area, launching in 2027: talks, hack nights, and good company for people who write code.",
   launchYear: 2027,
   social: {
     x: {

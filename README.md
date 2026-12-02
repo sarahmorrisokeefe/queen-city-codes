@@ -22,7 +22,7 @@ Group details (name, launch year, X handle) live in `src/lib/site.ts`. When the 
 
 ### 2. Resend (contact form sending)
 1. Resend → **Domains → Add domain** → `queencity.codes`.
-2. Add the DNS records Resend shows (DKIM TXT, plus the SPF TXT and MX on the `send` subdomain) in Vercel → **Domains → queencity.codes → DNS Records**. These live on subdomains, so they don't collide with a mailbox provider's MX on the root domain.
+2. Use Resend's Vercel connect option and click **Allow**. It creates `send` and `rsend` CNAMEs plus a `resend._domainkey` TXT (DKIM). (Done.) These live on subdomains, so they don't collide with a mailbox provider's MX on the root domain.
 3. Once verified, create an API key with **Sending access** limited to `queencity.codes`.
 4. Vercel project → **Settings → Environment Variables**: add `RESEND_API_KEY`, `CONTACT_FROM_EMAIL`, `CONTACT_TO_EMAIL` (see `.env.example`), then redeploy.
 
