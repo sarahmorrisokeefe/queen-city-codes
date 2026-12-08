@@ -13,8 +13,7 @@ export const site = {
   social: {
     x: {
       handle: "queencitycodes",
-      // Flip to true once the account exists so the link goes live.
-      live: false,
+      live: true,
     },
   },
   // The next meetup. Fill in date, time, venue and rsvpUrl as they're set;
