@@ -12,7 +12,7 @@ cp .env.example .env.local   # fill in values
 npm run dev
 ```
 
-Group details (name, launch year, X handle) live in `src/lib/site.ts`. When the X account exists, set `social.x.live` to `true` and the "coming soon" badge turns into a real link.
+Group details (name, launch year, X handle, and the next meetup's date, venue and RSVP link) live in `src/lib/site.ts`. Brand colors and fonts follow the brand kit v1 (Uptown Ink, Paper, Red Clay, Ember; Bricolage Grotesque, Inter, DM Mono) and are defined in `src/app/globals.css`. Logos, favicons and the OG image are in `public/`. When the X account exists, set `social.x.live` to `true` and the "coming soon" badge turns into a real link.
 
 ## Setup checklist
 
@@ -35,6 +35,5 @@ Resend sends mail; it isn't a mailbox you read and reply from. Pick one of these
 Either way, keep one SPF record on the root that includes your mailbox provider, and add DMARC (`_dmarc` TXT, start with `v=DMARC1; p=none;`).
 
 ## Before launch
-- Swap the placeholder copy and add the real first meetup date in `src/app/page.tsx`.
-- Add an OG image (`src/app/opengraph-image.png`) and a custom favicon.
+- Fill in the first meetup's date, time, venue and RSVP link in `src/lib/site.ts`.
 - Consider rate limiting the contact action (e.g. Vercel BotID or Upstash) if spam shows up. There's a honeypot field already.
