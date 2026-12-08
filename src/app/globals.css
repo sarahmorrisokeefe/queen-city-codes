@@ -46,3 +46,26 @@ body {
   background: var(--paper);
   color: var(--ink);
 }
+
+/* Twinkling pixel field (src/app/pixel-field.tsx) */
+.qcc-pixel-field .qcc-px {
+  fill: #2c2850;
+  animation: qcc-twinkle ease-in-out infinite;
+}
+.qcc-pixel-field .qcc-px-ember {
+  fill: var(--ember);
+  animation: qcc-twinkle-ember ease-in-out infinite;
+}
+@keyframes qcc-twinkle {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 1; }
+}
+@keyframes qcc-twinkle-ember {
+  0%, 55%, 100% { opacity: 0; }
+  70%, 85% { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .qcc-pixel-field .qcc-px,
+  .qcc-pixel-field .qcc-px-ember { animation: none; }
+  .qcc-pixel-field .qcc-px-ember { opacity: 0.8; }
+}
