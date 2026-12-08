@@ -90,19 +90,19 @@ const sponsorAsks = [
     title: "Host a meetup",
     body: "We need a space for 30 to 60 people with a screen, wifi and room for food. Uptown, South End, NoDa or nearby.",
     cta: "Offer a space",
-    subject: "Hosting",
+    topic: "hosting",
   },
   {
     title: "Sponsor a night",
     body: "Cover food and drinks for one meetup. You get a thank-you on stage, your logo here and two minutes to say what you're working on or hiring for.",
     cta: "Ask about sponsoring",
-    subject: "Sponsoring",
+    topic: "sponsoring",
   },
   {
     title: "Give swag or tools",
     body: "Stickers, licenses, credits or books to raffle. Small things go a long way at a first meetup.",
     cta: "Send something",
-    subject: "Swag",
+    topic: "sponsoring",
   },
 ];
 
@@ -153,7 +153,7 @@ export default function Home() {
               <a href="#next" className={`${btn} bg-ember text-ink hover:bg-ember-light`}>
                 Save a seat for January
               </a>
-              <a href="#speak" className={`${btn} border-[1.5px] border-ink-border text-paper hover:border-ember`}>
+              <a href="#contact-speaking" className={`${btn} border-[1.5px] border-ink-border text-paper hover:border-ember`}>
                 Pitch a talk
               </a>
             </div>
@@ -189,7 +189,7 @@ export default function Home() {
                 RSVP
               </a>
             ) : (
-              <a href={mailto("Keep me posted")} className={`${btn} bg-ember text-ink hover:bg-ember-light`}>
+              <a href="#contact-updates" className={`${btn} bg-ember text-ink hover:bg-ember-light`}>
                 Email me when it&rsquo;s set
               </a>
             )}
@@ -237,7 +237,7 @@ export default function Home() {
                 it will help this room. Talks run 10 to 25 minutes, and we pair first-timers with a mentor.
               </p>
               <div>
-                <a href={mailto("Talk idea")} className={`${btn} bg-ink text-white hover:bg-clay-deep`}>
+                <a href="#contact-speaking" className={`${btn} bg-ink text-white hover:bg-clay-deep`}>
                   Pitch a talk
                 </a>
               </div>
@@ -272,7 +272,7 @@ export default function Home() {
               <div key={a.title} className="flex flex-col gap-3.5 rounded-2xl border border-rule bg-white p-8">
                 <h3 className="font-display text-2xl font-bold">{a.title}</h3>
                 <p className="leading-relaxed text-slate">{a.body}</p>
-                <a href={mailto(a.subject)} className="mt-auto font-semibold text-clay hover:text-clay-deep">
+                <a href={`#contact-${a.topic}`} className="mt-auto font-semibold text-clay hover:text-clay-deep">
                   {a.cta} &rarr;
                 </a>
               </div>
@@ -284,7 +284,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="contact" aria-labelledby="contact-title" className="bg-ink text-paper">
+        <section id="contact" aria-labelledby="contact-title" className="scroll-mt-4 bg-ink text-paper">
           <div className="mx-auto grid max-w-[1180px] gap-x-16 gap-y-12 px-5 py-24 sm:px-8 lg:grid-cols-[1fr_1.2fr]">
             <div className="flex flex-col gap-[18px]">
               <Eyebrow dark>say hello</Eyebrow>
