@@ -1,11 +1,15 @@
-import { site, xUrl } from "@/lib/site";
+import { mailto, site, xUrl } from "@/lib/site";
 import { ContactForm } from "./contact-form";
 
-function Crown({ className = "" }: { className?: string }) {
+const btn =
+  "inline-flex min-h-12 items-center justify-center rounded-[10px] px-[22px] font-semibold transition-colors";
+
+function Eyebrow({ children, dark = false }: { children: React.ReactNode; dark?: boolean }) {
   return (
-    <svg viewBox="0 0 32 32" aria-hidden="true" className={className} fill="currentColor">
-      <path d="M4 24h24l2-14-7 5-7-9-7 9-7-5 2 14Zm0 2h24v2H4v-2Z" />
-    </svg>
+    <p className={`font-mono text-sm ${dark ? "text-ember" : "text-clay"}`}>
+      {"// "}
+      {children}
+    </p>
   );
 }
 
@@ -17,13 +21,13 @@ function XLogo({ className = "" }: { className?: string }) {
   );
 }
 
-function XLink({ className = "" }: { className?: string }) {
+function XLink() {
   if (!site.social.x.live) {
     return (
-      <span className={`inline-flex items-center gap-2 text-muted ${className}`}>
+      <span className="inline-flex items-center gap-2 text-mist">
         <XLogo className="h-4 w-4" />
         <span>@{site.social.x.handle}</span>
-        <span className="rounded-full border border-line px-2 py-0.5 text-xs">coming soon</span>
+        <span className="rounded-full border border-ink-border px-2 py-0.5 text-xs">coming soon</span>
       </span>
     );
   }
@@ -32,7 +36,7 @@ function XLink({ className = "" }: { className?: string }) {
       href={xUrl}
       target="_blank"
       rel="noopener noreferrer"
-      className={`inline-flex items-center gap-2 hover:text-gold ${className}`}
+      className="inline-flex items-center gap-2 text-mist hover:text-ember"
     >
       <XLogo className="h-4 w-4" />
       <span>@{site.social.x.handle}</span>
@@ -40,140 +44,272 @@ function XLink({ className = "" }: { className?: string }) {
   );
 }
 
+const icons = {
+  talks: (
+    <>
+      <rect x="3" y="4" width="18" height="12" rx="2" />
+      <path d="M8 20h8M12 16v4" />
+    </>
+  ),
+  hack: <path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14" />,
+  people: (
+    <>
+      <circle cx="9" cy="8" r="3.5" />
+      <circle cx="17" cy="9" r="2.5" />
+      <path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3 0 6 1.8 6 5" />
+    </>
+  ),
+};
+
 const formats = [
   {
+    icon: icons.talks,
     title: "Talks",
-    body: "Short, practical talks from local developers. First-time speakers very welcome.",
+    body: "Short, practical talks by local developers. First-time speakers get help shaping their talk.",
   },
   {
+    icon: icons.hack,
     title: "Hack nights",
-    body: "Bring a laptop and a side project, or pair up with someone new.",
+    body: "Bring a laptop and a side project, or pair up with someone who knows the thing you want to learn.",
   },
   {
-    title: "Socials",
-    body: "Snacks, drinks, and conversations that aren't on a video call.",
+    icon: icons.people,
+    title: "People",
+    body: "Food, drinks and time to talk. Conversations that aren't on a video call.",
   },
 ];
 
-const asks = [
-  { title: "Speak", body: "Have something you learned the hard way? We want a talk about it." },
-  { title: "Host", body: "Got a space that fits 30 to 60 people? Help us find a home." },
-  { title: "Sponsor", body: "Food, drinks, and swag keep a meetup going. Let's talk." },
+const speakSteps = [
+  { title: "Send a few sentences", body: "Email a title and what people will learn. A rough idea is fine." },
+  { title: "We shape it together", body: "A quick call to pick a date and a format, plus a dry run if you want one." },
+  { title: "You give the talk", body: "Ten to twenty-five minutes, to a room that wants you to do well." },
+];
+
+const sponsorAsks = [
+  {
+    title: "Host a meetup",
+    body: "We need a space for 30 to 60 people with a screen, wifi and room for food. Uptown, South End, NoDa or nearby.",
+    cta: "Offer a space",
+    subject: "Hosting",
+  },
+  {
+    title: "Sponsor a night",
+    body: "Cover food and drinks for one meetup. You get a thank-you on stage, your logo here and two minutes to say what you're working on or hiring for.",
+    cta: "Ask about sponsoring",
+    subject: "Sponsoring",
+  },
+  {
+    title: "Give swag or tools",
+    body: "Stickers, licenses, credits or books to raffle. Small things go a long way at a first meetup.",
+    cta: "Send something",
+    subject: "Swag",
+  },
 ];
 
 export default function Home() {
+  const m = site.nextMeetup;
+  const when = m.date ? [m.date, m.time].filter(Boolean).join(", ") : m.month;
+  const where = m.venue
+    ? [m.venue, m.neighborhood ? `${m.neighborhood}, Charlotte` : "Charlotte"].join(" · ")
+    : "Venue to be announced";
+
   return (
     <>
-      <header className="mx-auto flex w-full max-w-5xl items-center justify-between px-4 py-5 sm:px-6">
-        <a href="#" className="flex items-center gap-2 font-semibold tracking-tight">
-          <Crown className="h-6 w-6 text-gold" />
-          {site.name}
-        </a>
-        <nav className="flex items-center gap-5 text-sm text-muted">
-          <a href="#about" className="hidden hover:text-foreground sm:inline">About</a>
-          <a href="#involved" className="hidden hover:text-foreground sm:inline">Get involved</a>
-          <a
-            href="#contact"
-            className="rounded-full bg-royal px-4 py-1.5 font-medium text-white hover:brightness-110 dark:text-ink"
-          >
-            Contact
+      <header className="relative overflow-hidden bg-ink text-paper">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[url('/brand/hero-pixel-field.png')] bg-cover bg-center opacity-50"
+        />
+        <div className="relative mx-auto flex max-w-[1180px] flex-wrap items-center justify-between gap-4 px-5 py-5 sm:px-8">
+          <a href="#top" className="flex items-center">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/brand/qcc-lockup-horizontal-dark.svg" alt={site.name} width={226} height={34} className="h-8 w-auto sm:h-[34px]" />
           </a>
-        </nav>
+          <nav aria-label="Main" className="flex flex-wrap items-center gap-x-7 gap-y-2 text-[15px] font-medium">
+            <a href="#next" className="hidden text-paper hover:text-ember md:inline">Next meetup</a>
+            <a href="#about" className="hidden text-paper hover:text-ember md:inline">About</a>
+            <a href="#speak" className="hidden text-paper hover:text-ember md:inline">Speak</a>
+            <a href="#sponsor" className="hidden text-paper hover:text-ember md:inline">Sponsor &amp; host</a>
+            <a href="#contact" className={`${btn} min-h-11 bg-ember px-[18px] text-[15px] text-ink hover:bg-ember-light`}>
+              Say hello
+            </a>
+          </nav>
+        </div>
+
+        <div
+          id="top"
+          className="relative mx-auto grid max-w-[1180px] items-center gap-14 px-5 pb-24 pt-14 sm:px-8 sm:pt-[72px] lg:grid-cols-2"
+        >
+          <div className="flex flex-col gap-6">
+            <Eyebrow dark>Charlotte, NC developer meetup</Eyebrow>
+            <h1 className="font-display text-[clamp(44px,6vw,76px)] font-bold leading-[1.02] tracking-[-0.03em] text-white">
+              The Queen City writes code.
+            </h1>
+            <p className="max-w-[520px] text-[19px] leading-relaxed text-haze">
+              A meetup for Charlotte developers of every stack and every level. Practical talks from people who live
+              here, good food, and time to actually meet each other.
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <a href="#next" className={`${btn} bg-ember text-ink hover:bg-ember-light`}>
+                Save a seat for January
+              </a>
+              <a href="#speak" className={`${btn} border-[1.5px] border-ink-border text-paper hover:border-ember`}>
+                Pitch a talk
+              </a>
+            </div>
+          </div>
+
+          <article
+            id="next"
+            aria-labelledby="next-title"
+            className="flex scroll-mt-6 flex-col gap-5 rounded-[18px] border border-ink-line bg-ink-raised p-8"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <span className="rounded-md bg-ember px-2.5 py-1.5 font-mono text-[13px] text-ink">
+                Meetup #{String(m.number).padStart(3, "0")}
+              </span>
+              <span className="font-mono text-[13px] text-mist">Free to attend</span>
+            </div>
+            <h2 id="next-title" className="font-display text-[32px] font-bold leading-tight tracking-[-0.02em] text-white">
+              {m.title}
+            </h2>
+            <p className="leading-relaxed text-haze">{m.blurb}</p>
+            <dl className="grid gap-4 border-t border-ink-line pt-5 sm:grid-cols-2">
+              <div>
+                <dt className="font-mono text-xs text-mist">When</dt>
+                <dd className="mt-1 font-semibold leading-snug text-white">{when}</dd>
+              </div>
+              <div>
+                <dt className="font-mono text-xs text-mist">Where</dt>
+                <dd className="mt-1 font-semibold leading-snug text-white">{where}</dd>
+              </div>
+            </dl>
+            {m.rsvpUrl ? (
+              <a href={m.rsvpUrl} className={`${btn} bg-ember text-ink hover:bg-ember-light`}>
+                RSVP
+              </a>
+            ) : (
+              <a href={mailto("Keep me posted")} className={`${btn} bg-ember text-ink hover:bg-ember-light`}>
+                Email me when it&rsquo;s set
+              </a>
+            )}
+          </article>
+        </div>
       </header>
 
       <main className="flex-1">
-        {/* Hero */}
-        <section className="mx-auto max-w-5xl px-4 pb-20 pt-14 sm:px-6 sm:pt-24">
-          <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 font-mono text-xs text-muted">
-            <span className="h-2 w-2 rounded-full bg-gold" />
-            {site.location} · Launching {site.launchYear}
-          </p>
-          <h1 className="max-w-3xl text-5xl font-bold leading-[1.05] tracking-tight sm:text-7xl">
-            The Queen City <span className="text-royal">writes code</span>
-            <span className="text-gold">.</span>
-          </h1>
-          <p className="mt-6 max-w-xl text-lg text-muted sm:text-xl">{site.tagline} Talks, hack nights,
-            and a room full of people who get it, from Uptown to the suburbs.</p>
-          <div className="mt-9 flex flex-wrap items-center gap-4">
-            <a
-              href="#contact"
-              className="rounded-full bg-gold px-6 py-3 font-semibold text-ink transition hover:brightness-110"
-            >
-              Get in touch
-            </a>
-            <XLink />
-          </div>
-        </section>
-
-        {/* About */}
-        <section id="about" className="border-y border-line bg-surface">
-          <div className="mx-auto max-w-5xl px-4 py-16 sm:px-6">
-            <h2 className="text-3xl font-bold tracking-tight">What to expect</h2>
-            <p className="mt-3 max-w-2xl text-muted">
-              Every skill level, every stack, anywhere around Charlotte. Whether you shipped your first app last week or
-              you’ve been on call since dial-up, there’s a seat for you.
+        <section id="about" aria-labelledby="about-title" className="mx-auto flex max-w-[1180px] flex-col gap-12 px-5 pb-[88px] pt-[104px] sm:px-8">
+          <div className="grid items-end gap-x-16 gap-y-8 lg:grid-cols-2">
+            <div className="flex flex-col gap-4">
+              <Eyebrow>about</Eyebrow>
+              <h2 id="about-title" className="font-display text-[clamp(34px,4vw,48px)] font-bold leading-[1.08] tracking-[-0.025em]">
+                A room full of Charlotte builders, once a month.
+              </h2>
+            </div>
+            <p className="text-lg leading-[1.65] text-slate">
+              Queen City Codes started because Charlotte has a lot of developers and not many places to meet them. We
+              start with Laravel in January and grow from there: frontend, backend, mobile, data, whatever the room
+              wants to learn next. New coders and twenty-year veterans are equally welcome.
             </p>
-            <div className="mt-10 grid gap-6 sm:grid-cols-3">
-              {formats.map((f) => (
-                <div key={f.title} className="rounded-2xl border border-line bg-background p-6">
-                  <Crown className="h-5 w-5 text-gold" />
-                  <h3 className="mt-3 text-lg font-semibold">{f.title}</h3>
-                  <p className="mt-2 text-muted">{f.body}</p>
-                </div>
-              ))}
-            </div>
           </div>
-        </section>
-
-        {/* First meetup */}
-        <section className="mx-auto max-w-5xl px-4 py-16 sm:px-6">
-          <div className="flex flex-col gap-6 rounded-3xl bg-royal p-8 text-white sm:flex-row sm:items-center sm:justify-between sm:p-12 dark:text-ink">
-            <div>
-              <p className="font-mono text-sm opacity-80">First meetup</p>
-              <p className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">{site.launchYear}. Date and venue TBA.</p>
-              <p className="mt-2 opacity-85">Drop us a line and we’ll let you know when it’s set.</p>
-            </div>
-            <a
-              href="#contact"
-              className="shrink-0 self-start rounded-full bg-gold px-6 py-3 font-semibold text-ink hover:brightness-110 sm:self-auto"
-            >
-              Keep me posted
-            </a>
-          </div>
-        </section>
-
-        {/* Get involved */}
-        <section id="involved" className="mx-auto max-w-5xl px-4 pb-16 sm:px-6">
-          <h2 className="text-3xl font-bold tracking-tight">Get involved</h2>
-          <div className="mt-8 grid gap-6 sm:grid-cols-3">
-            {asks.map((a) => (
-              <div key={a.title} className="border-t-2 border-gold pt-4">
-                <h3 className="text-lg font-semibold">{a.title}</h3>
-                <p className="mt-2 text-muted">{a.body}</p>
+          <div className="grid gap-5 md:grid-cols-3">
+            {formats.map((f) => (
+              <div key={f.title} className="flex flex-col gap-2.5 rounded-2xl border border-rule bg-white p-7">
+                <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-clay">
+                  {f.icon}
+                </svg>
+                <h3 className="font-display text-[21px] font-bold">{f.title}</h3>
+                <p className="leading-relaxed text-slate">{f.body}</p>
               </div>
             ))}
           </div>
         </section>
 
-        {/* Contact */}
-        <section id="contact" className="border-t border-line bg-surface">
-          <div className="mx-auto grid max-w-5xl gap-10 px-4 py-16 sm:px-6 md:grid-cols-[1fr_1.4fr]">
-            <div>
-              <h2 className="text-3xl font-bold tracking-tight">Say hello</h2>
-              <p className="mt-3 text-muted">
-                Questions, talk ideas, venue offers, sponsorships. It all lands in our inbox.
+        <section id="speak" aria-labelledby="speak-title" className="border-y border-rule bg-sand">
+          <div className="mx-auto grid max-w-[1180px] gap-x-16 gap-y-12 px-5 py-24 sm:px-8 lg:grid-cols-2">
+            <div className="flex flex-col gap-[18px]">
+              <Eyebrow>speak</Eyebrow>
+              <h2 id="speak-title" className="font-display text-[clamp(34px,4vw,48px)] font-bold leading-[1.08] tracking-[-0.025em]">
+                You have a talk in you.
+              </h2>
+              <p className="text-lg leading-[1.65] text-slate">
+                Something you built, a bug that took a week, a tool you can&rsquo;t stop recommending. If it helped you,
+                it will help this room. Talks run 10 to 25 minutes, and we pair first-timers with a mentor.
               </p>
+              <div>
+                <a href={mailto("Talk idea")} className={`${btn} bg-ink text-white hover:bg-clay-deep`}>
+                  Pitch a talk
+                </a>
+              </div>
+            </div>
+            <ol className="flex flex-col gap-3.5">
+              {speakSteps.map((s, i) => (
+                <li key={s.title} className="flex gap-[18px] rounded-[14px] bg-white px-6 py-[22px]">
+                  <span className="font-mono text-[15px] leading-relaxed text-clay">{String(i + 1).padStart(2, "0")}</span>
+                  <div>
+                    <strong className="text-[17px]">{s.title}</strong>
+                    <p className="mt-1 leading-relaxed text-slate">{s.body}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        <section id="sponsor" aria-labelledby="sponsor-title" className="mx-auto flex max-w-[1180px] flex-col gap-10 px-5 py-[104px] sm:px-8">
+          <div className="flex max-w-[720px] flex-col gap-4">
+            <Eyebrow>sponsor &amp; host</Eyebrow>
+            <h2 id="sponsor-title" className="font-display text-[clamp(34px,4vw,48px)] font-bold leading-[1.08] tracking-[-0.025em]">
+              Put your name in front of Charlotte&rsquo;s developers.
+            </h2>
+            <p className="text-lg leading-[1.65] text-slate">
+              Every meetup is free to attend, so we rely on local companies to cover the room and the food. In return
+              you meet the people you want to hire and work with.
+            </p>
+          </div>
+          <div className="grid gap-5 md:grid-cols-3">
+            {sponsorAsks.map((a) => (
+              <div key={a.title} className="flex flex-col gap-3.5 rounded-2xl border border-rule bg-white p-8">
+                <h3 className="font-display text-2xl font-bold">{a.title}</h3>
+                <p className="leading-relaxed text-slate">{a.body}</p>
+                <a href={mailto(a.subject)} className="mt-auto font-semibold text-clay hover:text-clay-deep">
+                  {a.cta} &rarr;
+                </a>
+              </div>
+            ))}
+          </div>
+          <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border-[1.5px] border-dashed border-[#CFC7B6] p-7">
+            <p className="font-mono text-sm text-slate">{"// sponsors & hosts"}</p>
+            <p className="text-slate">Your logo here. Founding sponsor spots are open for {site.launchYear}.</p>
+          </div>
+        </section>
+
+        <section id="contact" aria-labelledby="contact-title" className="bg-ink text-paper">
+          <div className="mx-auto grid max-w-[1180px] gap-x-16 gap-y-12 px-5 py-24 sm:px-8 lg:grid-cols-[1fr_1.2fr]">
+            <div className="flex flex-col gap-[18px]">
+              <Eyebrow dark>say hello</Eyebrow>
+              <h2 id="contact-title" className="font-display text-[clamp(34px,4vw,48px)] font-bold leading-[1.08] tracking-[-0.025em] text-white">
+                Questions, ideas, a venue to offer?
+              </h2>
+              <p className="text-lg leading-[1.65] text-haze">
+                Send a note here or email us directly. A real person reads every message.
+              </p>
+              <a
+                href={mailto()}
+                className="font-display text-[clamp(24px,2.6vw,32px)] font-bold tracking-[-0.02em] text-ember underline decoration-2 underline-offset-8 [overflow-wrap:anywhere] hover:text-ember-light"
+              >
+                {site.email}
+              </a>
             </div>
             <ContactForm />
           </div>
         </section>
       </main>
 
-      <footer className="border-t border-line">
-        <div className="mx-auto flex max-w-5xl flex-col gap-3 px-4 py-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6">
-          <p className="flex items-center gap-2">
-            <Crown className="h-4 w-4 text-gold" />
-            © {site.launchYear} {site.name}
+      <footer className="border-t border-ink-line bg-ink">
+        <div className="mx-auto flex max-w-[1180px] flex-col gap-3 px-5 py-7 text-sm text-mist sm:flex-row sm:items-center sm:justify-between sm:px-8">
+          <p>
+            © {site.launchYear} {site.name} · {site.location}
           </p>
           <XLink />
         </div>
