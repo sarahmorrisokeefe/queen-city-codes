@@ -5,13 +5,12 @@ import { sendContact, type ContactState } from "./actions";
 
 const initial: ContactState = { status: "idle" };
 
-const topics = ["general", "updates", "speaking", "hosting", "sponsoring"] as const;
+const topics = ["general", "speaking", "hosting", "sponsoring"] as const;
 type Topic = (typeof topics)[number];
 const isTopic = (t: string): t is Topic => (topics as readonly string[]).includes(t);
 
 const messageHints: Record<Topic, string> = {
   general: "",
-  updates: "Optional",
   speaking: "A working title and what people will learn. A rough idea is fine.",
   hosting: "Where is the space, and how many people fit?",
   sponsoring: "Your company and what you'd like to sponsor.",
@@ -79,7 +78,6 @@ export function ContactForm() {
         What’s this about?
         <select name="reason" value={topic} onChange={(e) => isTopic(e.target.value) && setTopic(e.target.value)} className={field}>
           <option value="general">General question</option>
-          <option value="updates">Tell me when the next meetup is set</option>
           <option value="speaking">I want to give a talk</option>
           <option value="hosting">I can host a meetup</option>
           <option value="sponsoring">I’d like to sponsor</option>
@@ -88,7 +86,7 @@ export function ContactForm() {
 
       <label className="grid gap-1.5 text-sm font-medium">
         Message
-        <textarea name="message" rows={5} defaultValue={v.message} required={topic !== "updates"} placeholder={messageHints[topic]} className={field} aria-invalid={!!err.message} />
+        <textarea name="message" rows={5} defaultValue={v.message} required placeholder={messageHints[topic]} className={field} aria-invalid={!!err.message} />
         {err.message && <span className="text-sm text-ember-light">{err.message}</span>}
       </label>
 

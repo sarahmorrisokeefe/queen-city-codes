@@ -26,6 +26,13 @@ Group details (name, launch year, X handle, and the next meetup's date, venue an
 3. Once verified, create an API key with **Sending access** limited to `queencity.codes`.
 4. Vercel project → **Settings → Environment Variables**: add `RESEND_API_KEY`, `CONTACT_FROM_EMAIL`, `CONTACT_TO_EMAIL` (see `.env.example`), then redeploy.
 
+### 2b. Mailing list ("Notify me" signup)
+The meetup card's email signup adds people to Resend Contacts (`src/app/signup-actions.ts`).
+1. Resend → **Audience → Segments**: create a segment such as "Meetup updates" and copy its ID.
+2. Create a **Full access** API key (sending-only keys can't add contacts).
+3. Vercel → Environment Variables: add `RESEND_CONTACTS_API_KEY` (that key) and `RESEND_SEGMENT_ID`, then redeploy.
+4. To announce a meetup, send a Resend **Broadcast** to that segment.
+
 ### 3. Real inboxes (`sarah@`, `events@`)
 Resend sends mail; it isn't a mailbox you read and reply from. Pick one of these and add its MX records on the root domain in Vercel DNS:
 

@@ -1,5 +1,6 @@
 import { mailto, site, xUrl } from "@/lib/site";
 import { ContactForm } from "./contact-form";
+import { SignupForm } from "./signup-form";
 
 const btn =
   "inline-flex min-h-12 items-center justify-center rounded-[10px] px-[22px] font-semibold transition-colors";
@@ -150,7 +151,7 @@ export default function Home() {
               here, good food, and time to actually meet each other.
             </p>
             <div className="flex flex-wrap gap-3">
-              <a href="#next" className={`${btn} bg-ember text-ink hover:bg-ember-light`}>
+              <a href={m.rsvpUrl ?? "#signup"} className={`${btn} bg-ember text-ink hover:bg-ember-light`}>
                 Save a seat for January
               </a>
               <a href="#contact-speaking" className={`${btn} border-[1.5px] border-ink-border text-paper hover:border-ember`}>
@@ -189,9 +190,9 @@ export default function Home() {
                 RSVP
               </a>
             ) : (
-              <a href="#contact-updates" className={`${btn} bg-ember text-ink hover:bg-ember-light`}>
-                Email me when it&rsquo;s set
-              </a>
+              <div id="signup" className="scroll-mt-6 border-t border-ink-line pt-5">
+                <SignupForm />
+              </div>
             )}
           </article>
         </div>
