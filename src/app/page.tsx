@@ -1,5 +1,6 @@
 import { mailto, site, xUrl } from "@/lib/site";
 import { ContactForm } from "./contact-form";
+import { PixelField } from "./pixel-field";
 import { SignupForm } from "./signup-form";
 
 const btn =
@@ -117,10 +118,7 @@ export default function Home() {
   return (
     <>
       <header className="relative overflow-hidden bg-ink text-paper">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[url('/brand/hero-pixel-field.png')] bg-cover bg-center opacity-50"
-        />
+        <PixelField className="pointer-events-none absolute inset-0 h-full w-full opacity-60" />
         <div className="relative mx-auto flex max-w-[1180px] flex-wrap items-center justify-between gap-4 px-5 py-5 sm:px-8">
           <a href="#top" className="flex items-center">
             {/* eslint-disable-next-line @next/next/no-img-element */}
