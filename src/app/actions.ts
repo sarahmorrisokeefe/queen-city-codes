@@ -5,7 +5,6 @@ import { z } from "zod";
 
 const reasons = {
   general: "General question",
-  updates: "Tell me when the next meetup is set",
   speaking: "I want to give a talk",
   hosting: "I can host a meetup",
   sponsoring: "I'd like to sponsor",
@@ -15,16 +14,11 @@ const schema = z.object({
   name: z.string().trim().min(1, "Please add your name.").max(100),
   email: z.email("That email doesn't look right.").max(200),
   reason: z.enum(Object.keys(reasons) as [keyof typeof reasons]),
-  message: z.string().trim().max(5000),
-}).superRefine((data, ctx) => {
-  // A "keep me posted" note doesn't need a message; everything else does.
-  if (data.reason !== "updates" && data.message.length < 10) {
-    ctx.addIssue({
-      code: "custom",
-      path: ["message"],
-      message: "A little more detail, please (10+ characters).",
-    });
-  }
+  message: z
+    .string()
+    .trim()
+    .min(10, "A little more detail, please (10+ characters).")
+    .max(5000),
 });
 
 export type ContactState = {
@@ -79,7 +73,7 @@ export async function sendContact(
       `Email: ${email}`,
       `Reason: ${reasons[reason]}`,
       "",
-      message || "(no message)",
+      message,
     ].join("\n"),
   });
 
