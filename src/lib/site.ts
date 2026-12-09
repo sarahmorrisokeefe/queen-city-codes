@@ -16,6 +16,10 @@ export const site = {
       live: true,
     },
   },
+  // Luma calendar shown in the "Upcoming events" section.
+  luma: {
+    calendarId: "cal-e10dWW9EP0KxRtJ",
+  },
   // The next meetup. Fill in date, time, venue and rsvpUrl as they're set;
   // anything left null shows as "to be announced" on the home page.
   nextMeetup: {
