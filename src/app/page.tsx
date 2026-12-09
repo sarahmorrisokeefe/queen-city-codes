@@ -126,6 +126,7 @@ export default function Home() {
           </a>
           <nav aria-label="Main" className="flex flex-wrap items-center gap-x-7 gap-y-2 text-[15px] font-medium">
             <a href="#next" className="hidden text-paper hover:text-ember md:inline">Next meetup</a>
+            <a href="#events" className="hidden text-paper hover:text-ember md:inline">Events</a>
             <a href="#about" className="hidden text-paper hover:text-ember md:inline">About</a>
             <a href="#speak" className="hidden text-paper hover:text-ember md:inline">Speak</a>
             <a href="#sponsor" className="hidden text-paper hover:text-ember md:inline">Sponsor &amp; host</a>
@@ -197,6 +198,28 @@ export default function Home() {
       </header>
 
       <main className="flex-1">
+        <section id="events" aria-labelledby="events-title" className="mx-auto flex max-w-[1180px] scroll-mt-6 flex-col gap-10 px-5 pt-[104px] sm:px-8">
+          <div className="grid items-end gap-x-16 gap-y-8 lg:grid-cols-2">
+            <div className="flex flex-col gap-4">
+              <Eyebrow>events</Eyebrow>
+              <h2 id="events-title" className="font-display text-[clamp(34px,4vw,48px)] font-bold leading-[1.08] tracking-[-0.025em]">
+                Upcoming events
+              </h2>
+            </div>
+            <p className="text-lg leading-[1.65] text-slate">
+              Every meetup, hack night and social, straight from our Luma calendar. Pick one and RSVP in a couple of
+              clicks.
+            </p>
+          </div>
+          <iframe
+            src={`https://luma.com/embed/calendar/${site.luma.calendarId}/events`}
+            title={`${site.name} events on Luma`}
+            loading="lazy"
+            allowFullScreen
+            className="h-[560px] w-full rounded-2xl border border-rule bg-white"
+          />
+        </section>
+
         <section id="about" aria-labelledby="about-title" className="mx-auto flex max-w-[1180px] flex-col gap-12 px-5 pb-[88px] pt-[104px] sm:px-8">
           <div className="grid items-end gap-x-16 gap-y-8 lg:grid-cols-2">
             <div className="flex flex-col gap-4">
