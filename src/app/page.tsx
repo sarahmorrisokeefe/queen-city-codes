@@ -331,7 +331,15 @@ export default function Home() {
       <footer className="border-t border-ink-line bg-ink">
         <div className="mx-auto flex max-w-[1180px] flex-col gap-3 px-5 py-7 text-sm text-mist sm:flex-row sm:items-center sm:justify-between sm:px-8">
           <p>
-            © {site.launchYear} {site.name} · {site.location}
+            © {site.launchYear} {site.name} · {site.location} · Organized by{" "}
+            <a
+              href={site.organizer.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-paper underline decoration-ink-border underline-offset-4 hover:text-ember hover:decoration-ember"
+            >
+              {site.organizer.name}
+            </a>
           </p>
           <XLink />
         </div>
