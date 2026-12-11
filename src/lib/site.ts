@@ -10,10 +10,10 @@ export const site = {
   description:
     "Queen City Codes is a new developer meetup for Charlotte, NC and the surrounding area, launching in 2027: talks, hack nights, and good company for people who write code.",
   launchYear: 2027,
-  // Credited in the footer. Swap url to https://sarahmokeefe.com when it's ready.
+  // Credited in the footer.
   organizer: {
     name: "Sarah O'Keefe",
-    url: "https://okeefesarah.com",
+    url: "https://sarahmokeefe.com",
   },
   social: {
     x: {
