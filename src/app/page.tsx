@@ -181,7 +181,21 @@ export default function Home() {
               </div>
               <div>
                 <dt className="font-mono text-xs text-mist">Where</dt>
-                <dd className="mt-1 font-semibold leading-snug text-white">{where}</dd>
+                <dd className="mt-1 font-semibold leading-snug text-white">
+                  {m.venue && m.mapUrl ? (
+                    <a
+                      href={m.mapUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline decoration-ember decoration-2 underline-offset-4 hover:text-ember"
+                    >
+                      {where}
+                      <span className="sr-only"> (opens Google Maps)</span>
+                    </a>
+                  ) : (
+                    where
+                  )}
+                </dd>
               </div>
             </dl>
             {m.rsvpUrl ? (
