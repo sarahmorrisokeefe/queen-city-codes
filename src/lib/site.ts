@@ -33,10 +33,15 @@ export const site = {
     title: "Our first meetup",
     blurb:
       "The kickoff. We're planning a Laravel talk, then food, drinks, and time to meet the people building things around Charlotte.",
-    date: null as string | null, // e.g. "Thursday, January 21, 2027"
-    time: null as string | null, // e.g. "6:30–8:30 PM"
-    venue: null as string | null, // e.g. "Packard Place"
-    neighborhood: null as string | null, // e.g. "Uptown"
+    date: "Tuesday, January 26, 2027" as string | null, // e.g. "Thursday, January 21, 2027"
+    time: "6:00 PM" as string | null, // e.g. "6:30–8:30 PM"
+    venue: "The Chamber by Wooden Robot" as string | null, // e.g. "Packard Place"
+    neighborhood: "NoDa" as string | null, // e.g. "Uptown"
+    // Link for the venue line. Leave null to show the venue as plain text.
+    mapUrl:
+      "https://www.google.com/maps/search/?api=1&query=The%20Chamber%20by%20Wooden%20Robot%2C%20Charlotte%2C%20NC" as
+        | string
+        | null,
     rsvpUrl: null as string | null, // e.g. a Luma or Meetup link
   },
 } as const;

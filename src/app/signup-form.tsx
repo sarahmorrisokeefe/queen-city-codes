@@ -11,7 +11,7 @@ export function SignupForm() {
   if (state.status === "success") {
     return (
       <p role="status" className="rounded-[10px] border border-ember/40 bg-ember/10 px-4 py-3 font-semibold text-white">
-        You&rsquo;re on the list. We&rsquo;ll email you when the date and venue are set.
+        You&rsquo;re on the list. We&rsquo;ll email you before each meetup.
       </p>
     );
   }
@@ -24,7 +24,7 @@ export function SignupForm() {
         </label>
       </div>
       <label htmlFor="signup-email" className="text-sm font-medium text-haze">
-        Get an email when the date and venue are set
+        Get an email before each meetup
       </label>
       <div className="flex flex-col gap-2 sm:flex-row">
         <input
